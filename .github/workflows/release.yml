@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install build and test tools
+        run: python -m pip install -e ".[dev]" build twine
+      - name: Run fast tests
+        run: python -m pytest -m "not slow" -q
+      - name: Build and check distributions
+        run: |
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Check release tag
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'PY'
+          import os
+
+          from streamPAMI import __version__
+
+          tag = os.environ["RELEASE_TAG"]
+          if tag != __version__:
+              raise SystemExit(f"Release tag {tag!r} must equal version {__version__!r}.")
+          PY
+      - name: Smoke test the installed wheel
+        run: |
+          smoke_venv="$RUNNER_TEMP/streampami-smoke"
+          python -m venv "$smoke_venv"
+          "$smoke_venv/bin/python" -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$smoke_venv/bin/python" -I "$GITHUB_WORKSPACE/.github/scripts/smoke_release.py"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: python-package-distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish-testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: python-package-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: python-package-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

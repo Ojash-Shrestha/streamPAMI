@@ -3,6 +3,11 @@
 __pycache__/
 .pytest_cache/
 *.egg-info/
+/build/
+/dist/
+docs/_build/
 review_*.txt
 *.patch
 benchmarks/data/
+notebooks/**/*.csv
+notebooks/**/*.txt

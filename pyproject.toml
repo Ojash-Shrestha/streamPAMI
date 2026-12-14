@@ -1,22 +1,47 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "streamPAMI"
-version = "0.1.0"
-description = "Streaming frequent pattern mining"
+dynamic = ["version"]
+description = "Stream pattern mining algorithms: frequent, maximal and high-utility patterns over data streams"
 readme = "README.md"
-license = { text = "GPL-3.0-or-later" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 dependencies = ["pandas", "psutil", "validators"]
+authors = [{ name = "Rage Uday Kiran", email = "uday.rage@gmail.com" }]
+maintainers = [{ name = "Ojash Shrestha" }]
+keywords = ["data streams", "pattern mining", "frequent itemsets", "maximal itemsets", "high-utility itemsets"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/UdayLab/streamPAMI"
+Source = "https://github.com/UdayLab/streamPAMI"
+Documentation = "https://github.com/UdayLab/streamPAMI/tree/main/docs"
+Issues = "https://github.com/UdayLab/streamPAMI/issues"
 
 [project.optional-dependencies]
 dev = ["pytest"]
 bench = ["pami", "matplotlib"]
+notebooks = ["jupyter", "matplotlib"]
 
 [tool.setuptools.packages.find]
 include = ["streamPAMI*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "streamPAMI.__version__"}
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
