@@ -1,7 +1,7 @@
 streamPAMI documentation
 ========================
 
-streamPAMI is a Python library for mining frequent, maximal and high-utility
+streamPAMI is a Python library for mining frequent, closed, maximal and high-utility
 patterns in transaction streams. It is developed at the University of Aizu
 under Prof. Rage Uday Kiran.
 
@@ -22,6 +22,7 @@ need and how much of the stream you want to query.
    frequentPattern/basic/FPStream
    frequentPattern/basic/DSTree
    frequentPattern/basic/LossyCounting
+   frequentPattern/closed/Moment
    frequentPattern/maximal/DSTreeMaximal
    frequentPattern/maximal/INSTANT
    highUtilityPattern/basic/HUPMS

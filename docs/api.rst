@@ -22,6 +22,15 @@ Frequent patterns
    :show-inheritance:
    :special-members: __init__
 
+Closed frequent patterns
+------------------------
+
+.. autoclass:: streamPAMI.frequentPattern.closed.Moment.Moment
+   :members:
+   :inherited-members:
+   :show-inheritance:
+   :special-members: __init__
+
 Maximal frequent patterns
 -------------------------
 

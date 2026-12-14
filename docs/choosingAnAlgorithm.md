@@ -43,6 +43,14 @@ implementation, not necessarily the original paper's design. See [DSTree](freque
 
 See [LossyCounting](frequentPattern/basic/LossyCounting.md).
 
+## Closed frequent itemsets
+
+Use [Moment](frequentPattern/closed/Moment.md) for exact counts over the
+latest `windowSize` **transactions**. It omits a frequent itemset when a
+larger itemset occurs in exactly the same transactions. It keeps both when
+both are closed and their counts differ. The minimum count stays fixed as
+the window fills. Choose DSTree for all frequent subsets or batch-range queries.
+
 ## Maximal frequent itemsets
 
 [DSTreeMaximal](frequentPattern/maximal/DSTreeMaximal.md) is a **streamPAMI

@@ -379,7 +379,7 @@ Contributions are welcome: bug reports, fixes, documentation and new algorithms.
 
 | Basic | Closed | Maximal | Top-k |
 |---|---|---|---|
-| FP-Stream, DSTree, Lossy Counting | | DSTreeMaximal (streamPAMI composition), INSTANT | |
+| FP-Stream, DSTree, Lossy Counting | [Moment](https://github.com/UdayLab/streamPAMI/blob/main/docs/frequentPattern/closed/Moment.md) | DSTreeMaximal (streamPAMI composition), INSTANT | |
 
 DSTreeMaximal is a **streamPAMI composition, not a published algorithm**: DSTree
 mining followed by streamPAMI's own maximality filter. The Leung and Khan
@@ -409,6 +409,9 @@ for the figure typo fixes and notes on the paper's theory.
   Sets from Data Streams", Proc. IEEE ICDM, 2006, pp. 928-932, doi:10.1109/ICDM.2006.62.
 - G. S. Manku and R. Motwani, "Approximate Frequency Counts over Data Streams",
   Proc. 28th VLDB Conference, Hong Kong, 2002.
+- Y. Chi, H. Wang, P. S. Yu and R. R. Muntz, "Catch the moment: maintaining closed frequent
+  itemsets over a data stream sliding window", Knowledge and Information Systems 10(3),
+  265-294, 2006, doi:10.1007/s10115-006-0003-0.
 - G. Mao, X. Wu, X. Zhu, G. Chen and C. Liu, "Mining maximal frequent itemsets from
   data streams", Journal of Information Science 33(3), 251-262, 2007,
   doi:10.1177/0165551506068179.
