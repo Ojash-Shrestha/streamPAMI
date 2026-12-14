@@ -5,6 +5,7 @@ __pycache__/
 *.egg-info/
 /build/
 /dist/
+docs/_build/
 review_*.txt
 *.patch
 benchmarks/data/

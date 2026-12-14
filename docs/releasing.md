@@ -46,8 +46,8 @@ assert miner.queryPatterns() == {("a",): 2, ("b",): 1, ("a", "b"): 1}
 
 ## 4. Publish to PyPI
 
-Update `__version__` in [streamPAMI/__init__.py](../streamPAMI/__init__.py) and
-the release entry in [CHANGELOG.md](../CHANGELOG.md), then merge the changes to
+Update `__version__` in [streamPAMI/__init__.py](https://github.com/UdayLab/streamPAMI/blob/main/streamPAMI/__init__.py) and
+the release entry in [CHANGELOG.md](https://github.com/UdayLab/streamPAMI/blob/main/CHANGELOG.md), then merge the changes to
 `main`. Create and publish a GitHub release targeting that commit. Its tag must
 match `__version__` exactly, for example `2026.11.11.1`.
 

@@ -140,4 +140,4 @@ utility patterns over data streams", Expert Systems with Applications 39(15),
 ## Tutorial
 
 The offline example above is the HUPMS tutorial; no notebook is added for this
-algorithm. See the [documentation index](../../README.md) for the other miners.
+algorithm. See the [algorithm selection guide](../../choosingAnAlgorithm.md) for the other miners.

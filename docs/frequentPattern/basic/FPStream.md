@@ -89,6 +89,6 @@ Streams at Multiple Time Granularities", *Next Generation Data Mining*, 2003.
 
 ## Tutorial
 
-[Executed notebook](../../../notebooks/frequentPattern/basic/FPStream.ipynb)
+[Executed notebook](https://github.com/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/FPStream.ipynb)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/FPStream.ipynb)

@@ -19,4 +19,4 @@ The basic frequent-pattern pages link to executed notebooks and Colab tutorials.
 HUPMS, INSTANT and the DSTreeMaximal composition have offline example tutorials
 on their pages. Start with the small offline examples, then use a frequency notebook to
 explore the dataset.
-See the [project README](../README.md) for accuracy guarantees, evaluation and references.
+See the [project README](https://github.com/UdayLab/streamPAMI/blob/main/README.md) for accuracy guarantees, evaluation and references.

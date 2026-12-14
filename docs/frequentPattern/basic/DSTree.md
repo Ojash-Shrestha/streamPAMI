@@ -121,6 +121,6 @@ Sets from Data Streams", Proc. IEEE ICDM, 2006, pp. 928-932, doi:10.1109/ICDM.20
 
 ## Tutorial
 
-[Executed notebook](../../../notebooks/frequentPattern/basic/DSTree.ipynb)
+[Executed notebook](https://github.com/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/DSTree.ipynb)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/DSTree.ipynb)

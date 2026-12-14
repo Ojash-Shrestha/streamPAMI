@@ -119,6 +119,6 @@ Proc. 28th VLDB Conference, Hong Kong, 2002.
 
 ## Tutorial
 
-[Executed notebook](../../../notebooks/frequentPattern/basic/LossyCounting.ipynb)
+[Executed notebook](https://github.com/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/LossyCounting.ipynb)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/LossyCounting.ipynb)
