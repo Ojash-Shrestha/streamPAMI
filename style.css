@@ -1,0 +1,84 @@
+:root{color-scheme:dark;--mint:#65eed0;--line:#27364b;--ink:#f1f5ff;--muted:#a5b6cd}
+*{box-sizing:border-box}
+body{margin:0;background:#090f1c;color:var(--muted);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line)}
+main,nav{width:min(1120px,93%);margin:auto}
+nav,.row,.top,.filters,.controls,#choices,strong{display:flex;align-items:center;gap:12px}
+nav{height:68px;gap:25px}
+strong{color:white;margin-right:auto;gap:0;font-size:21px;letter-spacing:-.8px}
+strong svg{margin-right:10px}
+a,strong span,strong svg,#inspect{color:var(--mint)}
+a{text-decoration:none}
+a:hover,#inspect:hover,nav button:hover{text-decoration:underline}
+.top,.row{justify-content:space-between}
+.top{margin:32px 0 24px;align-items:flex-end;flex-wrap:wrap}
+h1,h2,b,th,td{color:var(--ink)}
+h1,h2{margin:0;letter-spacing:-.035em}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.25;margin-bottom:4px}
+h2{font-size:19px}
+label,small,footer,#note{font-size:13px}
+button,select,input{cursor:pointer;accent-color:var(--mint)}
+button,select,nav a{font:600 14px system-ui}
+button,select{background:#131f32;border:1px solid #314058;color:var(--ink);padding:9px 12px;border-radius:8px}
+select{display:block;margin-top:5px}
+button:hover,select:hover{border-color:var(--mint)}
+button:disabled{opacity:.4;cursor:default}
+nav button,#inspect{padding:0;border:none;background:none}
+.panel,dialog{border-radius:16px;background:#101a2b;border:1px solid var(--line);overflow:hidden}
+.plot{display:grid;grid-template-columns:1fr 234px}
+.left,aside,.toolbar{padding:18px 24px}
+.left{min-width:0}
+aside{border-left:1px solid var(--line)}
+#legend{margin:10px 0}
+#legend div{display:flex;align-items:center;gap:9px;line-height:1.95;font-size:14px}
+i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--color)}
+#legend b{margin-left:auto}
+#chart svg{display:block;width:100%;height:188px;cursor:crosshair}
+.controls{border-top:1px solid var(--line);padding:14px 22px}
+#play{background:var(--mint);color:#092021;min-width:96px;border:none}
+#seek{flex:1;min-width:36px}
+#speed{margin:0;padding:8px}
+output{font:14px monospace;color:var(--ink)}
+.compare{margin:27px 0 14px}
+.compare h2{font-size:23px}
+#choices{gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#choices button{background:transparent;color:var(--muted);font-size:13px}
+#choices button[aria-pressed=true]{color:var(--color);border-color:var(--color);background:color-mix(in srgb,var(--color) 9%,transparent)}
+.toolbar{padding-block:12px}
+#units{font-size:13px;padding:6px 12px}
+.scroll{overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-size:14px}
+th,td{border-top:1px solid var(--line);padding:12px 20px;min-width:140px}
+th:first-child{position:sticky;left:0;background:#101a2b;z-index:1;max-width:190px}
+thead th{background:#142135;color:var(--color)}
+th small{display:block;color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap}
+td span{display:block;background:#25334a;border-radius:5px;height:4px;margin-top:5px}
+td em{display:block;background:var(--color);height:100%;border-radius:5px}
+footer{margin:26px 0 40px}
+dialog{width:min(540px,95%);padding:25px;color:var(--muted);overflow:auto}
+dialog::backdrop{background:#030916c9}
+form{float:right}
+@media(max-width:760px){
+.plot{display:block}
+aside{border:0;padding-top:0}
+#legend{display:flex;flex-wrap:wrap;gap:0 14px}
+.left,aside,.toolbar,.controls{padding:12px}
+.controls,nav,.filters{gap:6px}
+#prev,#next,#speed{padding:7px}
+#play{min-width:64px;padding:8px 5px}
+output{font-size:12px}
+.filters{flex-wrap:wrap;width:100%}
+label{flex:auto}
+select{width:100%;padding:9px 4px;font-size:13px}
+#speed{width:auto}
+nav{height:55px;gap:12px}
+nav a,nav button{font-size:12px}
+strong{font-size:17px}
+strong svg{width:26px;margin-right:6px}
+.compare h2{font-size:18px}
+th,td{min-width:115px;padding:10px;font-size:13px}
+th:first-child{min-width:98px;max-width:102px}
+#choices button{padding:7px}
+.top{margin:18px 0}
+}
+#choices button[aria-disabled=true]{cursor:default;opacity:.75}
