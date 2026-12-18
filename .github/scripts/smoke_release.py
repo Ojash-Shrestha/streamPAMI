@@ -6,6 +6,7 @@ from streamPAMI import __version__
 from streamPAMI.frequentPattern.basic.DSTree import DSTree
 from streamPAMI.frequentPattern.basic.FPStream import FPStream
 from streamPAMI.frequentPattern.basic.LossyCounting import LossyCounting
+from streamPAMI.frequentPattern.closed.CFIStream import CFIStream
 from streamPAMI.frequentPattern.maximal.DSTreeMaximal import DSTreeMaximal
 from streamPAMI.frequentPattern.maximal.INSTANT import INSTANT
 from streamPAMI.highUtilityPattern.basic.HUPMS import HUPMS
@@ -19,6 +20,7 @@ def main():
         (FPStream(transactions, minSup=0.5, epsilon=0.2, batchSize=4), frequent),
         (DSTree(transactions, minSup=0.5, windowSize=1, batchSize=4), frequent),
         (LossyCounting(transactions, minSup=0.5, epsilon=0.25, batchSize=4), frequent),
+        (CFIStream(transactions, minSup=0.5, windowSize=4), {("a",): 4, ("a", "b"): 2}),
         (DSTreeMaximal(transactions, minSup=0.5, windowSize=1, batchSize=4), {("a", "b"): 2}),
         (INSTANT(transactions, minSup=2, batchSize=4), {("a", "b"): None}),
         (HUPMS(utilities, minUtil=0.5, windowSize=1, batchSize=2), {("a",): 6, ("a", "b"): 5}),

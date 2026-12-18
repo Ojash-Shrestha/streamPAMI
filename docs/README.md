@@ -10,6 +10,7 @@ with the documented accuracy limits.
 - [Releasing streamPAMI](releasing.md) explains how maintainers publish to PyPI.
 - [FPStream](frequentPattern/basic/FPStream.md): approximate tilted-time history.
 - [DSTree](frequentPattern/basic/DSTree.md): exact sliding batch window.
+- [CFIStream](frequentPattern/closed/CFIStream.md) finds exact closed itemsets in a sliding transaction window.
 - [DSTreeMaximal](frequentPattern/maximal/DSTreeMaximal.md): streamPAMI composition, not a published algorithm; exact maximal itemsets over DSTree's sliding window.
 - [INSTANT](frequentPattern/maximal/INSTANT.md): maximal itemsets over a landmark stream with a fixed support count; exact supports are unknown.
 - [LossyCounting](frequentPattern/basic/LossyCounting.md): approximate landmark counts.

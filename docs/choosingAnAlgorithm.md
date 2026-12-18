@@ -15,6 +15,13 @@ it for each query without replaying the stream.
 | Can minSup change at query time? | No: counts below the construction-time epsilon threshold are discarded; construct a new miner and replay. | Yes: pass `minSup` to `queryPatterns`. | No: counts below the construction-time epsilon threshold are discarded; construct a new miner and replay. |
 | Main weakness | Guaranteed recall requires `minSup > 2*epsilon` and a period starting at the newest frame; older periods have a known limitation. | Retains the current window's compressed transactions; repeated queries repeat mining work. | No historical subrange queries; batches must contain whole buckets and trailing input may be held. |
 
+## Use CFIStream for closed patterns
+
+Choose [CFIStream](frequentPattern/closed/CFIStream.md) for exact counts of
+closed sets in the latest window of transactions. It maintains even infrequent
+closures so you can lower the threshold at query time. For queries over selected
+batch ranges, use DSTree and compute closure within each range.
+
 ## Use FPStream when
 
 - You want approximate history at several time granularities.

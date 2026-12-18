@@ -127,6 +127,10 @@ denominator; blank lines in files and URLs are skipped. Its tree retains the win
 transactions, compressed by shared prefixes, so memory grows with the window and its per-node
 batch counts; it has no epsilon-bounded summary.
 
+**[CFIStream](docs/frequentPattern/closed/CFIStream.md)** returns exact closed
+frequent itemsets over the last `windowSize` transactions. You can change
+`minSup` at query time without replaying the stream.
+
 **Lossy Counting** (Manku and Motwani, 2002) uses a landmark window: queries cover
 the whole processed stream of N transactions. Every itemset with true count
 at least minSup * N is returned; no output has true count below
@@ -379,7 +383,7 @@ Contributions are welcome: bug reports, fixes, documentation and new algorithms.
 
 | Basic | Closed | Maximal | Top-k |
 |---|---|---|---|
-| FP-Stream, DSTree, Lossy Counting | | DSTreeMaximal (streamPAMI composition), INSTANT | |
+| FP-Stream, DSTree, Lossy Counting | [CFIStream](docs/frequentPattern/closed/CFIStream.md) | DSTreeMaximal (streamPAMI composition), INSTANT | |
 
 DSTreeMaximal is a **streamPAMI composition, not a published algorithm**: DSTree
 mining followed by streamPAMI's own maximality filter. The Leung and Khan
@@ -402,6 +406,7 @@ for the figure typo fixes and notes on the paper's theory.
 
 # References
 
+- N. Jiang and L. Gruenwald, [CFI-Stream: Mining Closed Frequent Itemsets in Data Streams](https://doi.org/10.1145/1150402.1150473), KDD 2006.
 - C. Giannella, J. Han, J. Pei, X. Yan and P. S. Yu, "Mining Frequent Patterns in Data Streams at
   Multiple Time Granularities", *Next Generation Data Mining*, 2003.
   [PDF](https://www2.cs.sfu.ca/~jpei/publications/fpstm03.pdf)

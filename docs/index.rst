@@ -22,6 +22,7 @@ need and how much of the stream you want to query.
    frequentPattern/basic/FPStream
    frequentPattern/basic/DSTree
    frequentPattern/basic/LossyCounting
+   frequentPattern/closed/CFIStream
    frequentPattern/maximal/DSTreeMaximal
    frequentPattern/maximal/INSTANT
    highUtilityPattern/basic/HUPMS
