@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://ojash-shrestha.github.io/streamPAMI/"><strong>Interactive playground</strong></a> ·
   <a href="#quick-start"><strong>Quick start</strong></a> ·
   <a href="#algorithms"><strong>Algorithms</strong></a> ·
   <a href="docs/README.md"><strong>Docs</strong></a> ·
@@ -21,6 +22,8 @@
 Replay a dataset or feed live batches through the same Python interface.
 The library follows the conventions of [PAMI](https://github.com/UdayLab/PAMI)
 and is developed at [UdayLab](https://github.com/UdayLab), University of Aizu.
+
+[Try the playground](https://ojash-shrestha.github.io/streamPAMI/) to compare three to six miners on the same stream, step through individual batches, and inspect support counts without installing Python. [Reproduce the results](playground/README.md).
 
 ## Quick start
 

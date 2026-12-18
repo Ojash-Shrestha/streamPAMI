@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream playground · streamPAMI</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="replays.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<strong><svg width="36" height="32" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 16H8L14 4L21 28L27 16H34"/><circle cx="14" cy="4" r="2"/><circle cx="21" cy="28" r="2"/></svg>stream<span>PAMI</span></strong>
+<button id="guide">How it works</button><a href="https://github.com/Ojash-Shrestha/streamPAMI">GitHub ↗</a>
+</nav></header>
+<main>
+<section class="top">
+<div><h1>Stream playground</h1>See which patterns survive as new baskets arrive.</div>
+<div class="filters">
+<label>Sample stream<select id="scenario"></select></label>
+<label>Min. support<select id="support"><option>25%</option><option selected>35%</option><option>50%</option></select></label>
+<label>Sliding window<select id="width"><option value="2">2 batches</option><option value="3" selected>3 batches</option><option value="4">4 batches</option></select></label>
+</div>
+</section>
+<section class="panel">
+<div class="plot">
+<div class="left">
+<div class="row"><h2>Item frequency</h2><small>Baskets per batch</small></div>
+<div id="chart"></div>
+</div>
+<aside><div class="row"><h2 id="batch"></h2><small>10 baskets</small></div>
+<div id="legend"></div>
+<button id="inspect">View transactions ↗</button></aside>
+</div>
+<div class="controls">
+<button id="play"></button>
+<button id="prev" aria-label="Previous batch">❮</button>
+<button id="next" aria-label="Next batch">❯</button>
+<input type="range" min="1" max="10" value="6" id="seek" aria-label="Batch">
+<output id="counter" for="seek"></output>
+<select id="speed" aria-label="Playback speed"><option value="2800">0.5×</option><option value="1400" selected>1×</option><option value="700">2×</option></select>
+</div>
+</section>
+<div class="row compare"><h2>Compare algorithms</h2><small id="limit" aria-live="polite"></small></div>
+<div id="choices"></div>
+<section class="panel">
+<div class="row toolbar"><b>Pattern support</b><button id="units" aria-pressed="false">Show %</button></div>
+<div class="scroll" tabindex="0" aria-label="Comparison table"><table id="results"></table></div>
+</section>
+<p id="note"></p>
+<footer>Precomputed with streamPAMI on synthetic data. <a href="https://github.com/Ojash-Shrestha/streamPAMI/tree/main/playground">Reproduce the results ↗</a></footer>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">✕</button></form><div id="info"></div></dialog>
+</body></html>
