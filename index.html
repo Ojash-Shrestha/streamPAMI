@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stream playground · streamPAMI</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="replays.js"></script>
-<script defer src="app.js"></script>
+<script defer src="metrics.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <header><nav>
@@ -15,14 +16,17 @@
 </nav></header>
 <main>
 <section class="top">
-<div><h1>Stream playground</h1>See which patterns survive as new baskets arrive.</div>
+<div><h1>Stream playground</h1>Compare speed, peak memory and the patterns each miner finds.</div>
 <div class="filters">
 <label>Sample stream<select id="scenario"></select></label>
 <label>Min. support<select id="support"><option>25%</option><option selected>35%</option><option>50%</option></select></label>
 <label>Sliding window<select id="width"><option value="2">2 batches</option><option value="3" selected>3 batches</option><option value="4">4 batches</option></select></label>
 </div>
 </section>
-<section class="panel">
+<div class="row compare"><h2>Algorithms</h2><small id="limit" aria-live="polite"></small></div>
+<div id="choices"></div>
+<div class="dashboard">
+<section class="panel player">
 <div class="plot">
 <div class="left">
 <div class="row"><h2>Item frequency</h2><small>Baskets per batch</small></div>
@@ -41,8 +45,13 @@
 <select id="speed" aria-label="Playback speed"><option value="2800">0.5×</option><option value="1400" selected>1×</option><option value="700">2×</option></select>
 </div>
 </section>
-<div class="row compare"><h2>Compare algorithms</h2><small id="limit" aria-live="polite"></small></div>
-<div id="choices"></div>
+<section class="panel performance">
+<div class="row"><h2>Finish order</h2><button id="method">Methodology ↗</button></div>
+<div id="leader"></div>
+<div id="ranking"></div>
+<small id="limits">Median time so far · Peak Python allocations<br>Miners differ in output type and history length.</small>
+</section>
+</div>
 <section class="panel">
 <div class="row toolbar"><b>Pattern support</b><button id="units" aria-pressed="false">Show %</button></div>
 <div class="scroll" tabindex="0" aria-label="Comparison table"><table id="results"></table></div>
