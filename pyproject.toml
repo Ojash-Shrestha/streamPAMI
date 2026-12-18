@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "streamPAMI"
 dynamic = ["version"]
-description = "Stream pattern mining algorithms: frequent, maximal and high-utility patterns over data streams"
+description = "Stream pattern mining algorithms: frequent, closed, maximal and high-utility patterns over data streams"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]

@@ -2,6 +2,12 @@
 
 ## 2026.11.11.1 (unreleased)
 
+- **MineSW** adds approximate frequent itemsets over a sliding batch window,
+  using progressive support thresholds and conservative counts.
+  [PAKDD 2006](https://doi.org/10.1007/11731139_53)
+- **CFIStream** adds exact closed itemsets over a sliding transaction window
+  with an inverted index for closure updates.
+  [KDD 2006](https://doi.org/10.1145/1150402.1150473)
 - **FPStream** implements the tilted-time frequent pattern miner described by
   C. Giannella, J. Han, J. Pei, X. Yan and P. S. Yu in “Mining Frequent Patterns
   in Data Streams at Multiple Time Granularities”, *Next Generation Data Mining*, 2003.

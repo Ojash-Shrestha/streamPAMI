@@ -1,19 +1,26 @@
 # Choosing an algorithm
 
-The three basic frequent-pattern miners below accept relative support thresholds and return counts. Their
+The four basic frequent-pattern miners below accept relative support thresholds and return counts. Their
 query horizons and retained state differ. See [getting started](gettingStarted.md)
 for the shared API. The constructor's minSup is the default; DSTree can override
 it for each query without replaying the stream.
 
-| Question | FPStream | DSTree | LossyCounting |
-|---|---|---|---|
-| Window | Tilted-time frames: older batches merge into coarser frames. | Sliding window of the last `windowSize` batches. | Landmark window: all processed transactions since the start. |
-| Exact or approximate? | Approximate, subject to the conditions below. | Exact over any contiguous batch range in the window. | Approximate over the processed landmark stream. |
-| What is stored? | Retained itemsets and pruned per-frame support tables. | Window transactions in a canonical prefix tree, with per-batch node counts. | Itemset counts and error bounds in a dictionary; temporary batch FP-tree and item occurrence sets. |
-| Memory behaviour | Depends on retained itemsets and logarithmic frame history; tighter error can retain more. | Grows with window transactions, prefix sharing and per-node batch counts. | Depends on retained itemsets, batch size and the held suffix; this is not the paper's Trie/SetGen layout. |
-| When does mining work happen? | FP-growth during batch updates; queries sum retained tables. | Updates maintain the tree; FP-growth runs only when queried. | FP-growth and exact tracked-itemset counting during updates; queries filter stored counts. |
-| Can minSup change at query time? | No: counts below the construction-time epsilon threshold are discarded; construct a new miner and replay. | Yes: pass `minSup` to `queryPatterns`. | No: counts below the construction-time epsilon threshold are discarded; construct a new miner and replay. |
-| Main weakness | Guaranteed recall requires `minSup > 2*epsilon` and a period starting at the newest frame; older periods have a known limitation. | Retains the current window's compressed transactions; repeated queries repeat mining work. | No historical subrange queries; batches must contain whole buckets and trailing input may be held. |
+| Question | FPStream | DSTree | LossyCounting | MineSW |
+|---|---|---|---|---|
+| Window | Tilted-time frames: older batches merge into coarser frames. | Sliding window of the last `windowSize` batches. | Landmark window: all processed transactions since the start. | Latest windowSize batches. |
+| Exact or approximate? | Approximate, subject to the conditions below. | Exact over any contiguous batch range in the window. | Approximate over the processed landmark stream. | Approximate counts with no false positives. |
+| What is stored? | Retained itemsets and pruned per-frame support tables. | Window transactions in a canonical prefix tree, with per-batch node counts. | Itemset counts and error bounds in a dictionary; temporary batch FP-tree and item occurrence sets. | Prefix tree with sparse batch counts. |
+| Memory behaviour | Depends on retained itemsets and logarithmic frame history; tighter error can retain more. | Grows with window transactions, prefix sharing and per-node batch counts. | Depends on retained itemsets, batch size and the held suffix; this is not the paper's Trie/SetGen layout. | Depends on surviving patterns and their histories. |
+| When does mining work happen? | FP-growth during batch updates; queries sum retained tables. | Updates maintain the tree; FP-growth runs only when queried. | FP-growth and exact tracked-itemset counting during updates; queries filter stored counts. | Vertical intersections during updates, filtering at query time. |
+| Can minSup change at query time? | No: counts below the construction-time epsilon threshold are discarded; construct a new miner and replay. | Yes: pass `minSup` to `queryPatterns`. | No: counts below the construction-time epsilon threshold are discarded; construct a new miner and replay. | No. Replay for a new threshold. |
+| Main weakness | Guaranteed recall requires `minSup > 2*epsilon` and a period starting at the newest frame; older periods have a known limitation. | Retains the current window's compressed transactions; repeated queries repeat mining work. | No historical subrange queries; batches must contain whole buckets and trailing input may be held. | Pruning may miss frequent patterns. |
+
+## Use MineSW for conservative sliding-window counts
+
+[MineSW](frequentPattern/basic/MineSW.md) is useful when each reported pattern
+must be frequent and some omissions are acceptable. Choose the batch length
+carefully because changing batch boundaries changes local pruning. Use DSTree
+when you also need complete recall.
 
 ## Use CFIStream for closed patterns
 

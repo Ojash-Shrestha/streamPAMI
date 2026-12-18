@@ -1,7 +1,7 @@
 # streamPAMI
 
-[![Tests](https://github.com/UdayLab/streamPAMI/actions/workflows/tests.yml/badge.svg)](https://github.com/UdayLab/streamPAMI/actions/workflows/tests.yml)
-[![GitHub license](https://img.shields.io/github/license/UdayLab/streamPAMI)](https://github.com/UdayLab/streamPAMI/blob/main/LICENSE)
+[![Tests](https://github.com/Ojash-Shrestha/streamPAMI/actions/workflows/tests.yml/badge.svg)](https://github.com/Ojash-Shrestha/streamPAMI/actions/workflows/tests.yml)
+[![GitHub license](https://img.shields.io/github/license/Ojash-Shrestha/streamPAMI)](LICENSE)
 ![Python](https://img.shields.io/badge/python-%E2%89%A53.9-blue)
 ![Status](https://img.shields.io/badge/status-alpha-orange)
 
@@ -31,51 +31,47 @@
 
 # Introduction
 
-streamPAMI (stream PAttern MIning) is a Python library of algorithms that discover user
-interest-based patterns in **data streams**: unbounded sequences of transactions that arrive
-over time and cannot be stored or rescanned in full.
+streamPAMI is a Python library for mining transaction streams one batch at a time.
+It follows the package layout and public method names of [PAMI](https://github.com/UdayLab/PAMI).
+You can replay a file or DataFrame with `mine()`, or feed a live stream with
+`processBatch()` and inspect the current result with `queryPatterns()`.
 
-It is the stream counterpart of [PAMI](https://github.com/UdayLab/PAMI) and follows the same
-package layout and the same method names, so PAMI users can start without learning a new interface.
+For exact frequent itemsets in recent batches, start with **DSTree**.
+For conservative counts over the same kind of window, try **MineSW**.
+For exact closed sets over the latest individual transactions, use **CFIStream**.
 
-| | PAMI | streamPAMI |
-|---|---|---|
-| Data | a static database, read in full | a stream, read one batch at a time |
-| Memory | the whole database | a compact summary of the stream |
-| Answers | exact, for the whole database | for any time period; exact or with a stated error bound |
-| Live data | no | yes: `processBatch()` / `queryPatterns()` |
-
-<!-- TODO(Ojash): add links (tutorials, datasets, discussions) once they exist, as in PAMI's Introduction. -->
+[Install](#maintenance) · [Run a local example](#try-your-first-streampami-program) · [Compare all eight miners](#algorithms)
 
 ***
 
 # Documentation and Tutorials
 
-Start with the [documentation index](https://github.com/UdayLab/streamPAMI/blob/main/docs/README.md) for installation, the
-common API and help choosing an algorithm. Each notebook contains executed
+Start with the [documentation index](docs/README.md) for installation, the
+common API and [help choosing an algorithm](docs/choosingAnAlgorithm.md). The notebooks include executed
 examples for replaying a dataset and feeding live batches.
 
 | Algorithm | Docs page | Notebook | Colab |
 |---|---|---|---|
-| FPStream | [Documentation](https://github.com/UdayLab/streamPAMI/blob/main/docs/frequentPattern/basic/FPStream.md) | [Tutorial](https://github.com/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/FPStream.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/FPStream.ipynb) |
-| DSTree | [Documentation](https://github.com/UdayLab/streamPAMI/blob/main/docs/frequentPattern/basic/DSTree.md) | [Tutorial](https://github.com/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/DSTree.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/DSTree.ipynb) |
-| LossyCounting | [Documentation](https://github.com/UdayLab/streamPAMI/blob/main/docs/frequentPattern/basic/LossyCounting.md) | [Tutorial](https://github.com/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/LossyCounting.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/UdayLab/streamPAMI/blob/main/notebooks/frequentPattern/basic/LossyCounting.ipynb) |
+| FPStream | [Documentation](docs/frequentPattern/basic/FPStream.md) | [Tutorial](notebooks/frequentPattern/basic/FPStream.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ojash-Shrestha/streamPAMI/blob/main/notebooks/frequentPattern/basic/FPStream.ipynb) |
+| DSTree | [Documentation](docs/frequentPattern/basic/DSTree.md) | [Tutorial](notebooks/frequentPattern/basic/DSTree.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ojash-Shrestha/streamPAMI/blob/main/notebooks/frequentPattern/basic/DSTree.ipynb) |
+| MineSW | [Documentation](docs/frequentPattern/basic/MineSW.md) | [Tutorial](notebooks/frequentPattern/basic/MineSW.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ojash-Shrestha/streamPAMI/blob/main/notebooks/frequentPattern/basic/MineSW.ipynb) |
+| LossyCounting | [Documentation](docs/frequentPattern/basic/LossyCounting.md) | [Tutorial](notebooks/frequentPattern/basic/LossyCounting.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ojash-Shrestha/streamPAMI/blob/main/notebooks/frequentPattern/basic/LossyCounting.ipynb) |
 
 ***
 
 # Development Workflow of an Algorithm in streamPAMI
 
-![streamPAMI development, review and release workflow](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/developmentWorkflowStreamPAMI.png)
+![streamPAMI development, review and release workflow](images/developmentWorkflowStreamPAMI.png)
 
-Every algorithm passes a literature check, brute-force oracle tests after every batch, and
-mutation checks before it is documented. Every change is then independently reviewed in a
-clean environment before it is merged.
+For a new miner, check the original paper, document implementation choices,
+and compare results against a brute-force oracle after each batch. Test
+boundary conditions and mutations before requesting independent review.
 
 ***
 
 # Inputs and Outputs of an Algorithm in streamPAMI
 
-![Inputs and outputs of a streamPAMI algorithm](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/inputOutputStreamPAMI.png)
+![Inputs and outputs of a streamPAMI algorithm](images/inputOutputStreamPAMI.png)
 
 **Inputs** (example: FP-Stream)
 
@@ -89,9 +85,13 @@ clean environment before it is merged.
 
 **Outputs**
 
+The table illustrates FPStream. For MineSW, use `queryPatterns()` with no
+arguments. It returns the current batch window. See the [API guide](docs/gettingStarted.md)
+for the query options of each miner.
+
 | Method | Returns |
 |---|---|
-| `mine()` | Reads `iFile` batch by batch and stores the patterns for the whole stream. |
+| `mine()` | Replays `iFile` and stores the final answer for the miner’s query horizon. |
 | `getPatterns()` | `{(item, ...): support}` from the last `mine()`. |
 | `getPatternsAsDataFrame()` | The same, as a DataFrame with columns `Patterns` and `Support`. |
 | `save(oFile)` | Writes `pattern:support` lines. |
@@ -119,13 +119,18 @@ transactions and true support f:
 `UserWarning`. For periods that start at an older frame, a frequent pattern can be missed when
 recent batches are much larger than older ones. A reproducible case is recorded in
 `tests/test_FPStream.py::test_false_negative_older_period_uneven_batches`.
-<!-- TODO(Ojash): update after the Section 3.5 decision (document as a limitation of the paper, or fix the pruning rule). -->
 
 **DSTree** is exact over any contiguous range of batches in its sliding window of
 `windowSize` batches. Empty transactions supplied to `processBatch` count towards the support
 denominator; blank lines in files and URLs are skipped. Its tree retains the window's
 transactions, compressed by shared prefixes, so memory grows with the window and its per-node
 batch counts; it has no epsilon-bounded summary.
+
+**[MineSW](docs/frequentPattern/basic/MineSW.md)** retains counts meeting a relaxed
+batch threshold and raises the retention threshold with age. Each output count
+is at least `ceil(minSup × window_rows)` and at most the true count. A frequent
+itemset can be missed. The window contains the most recent `windowSize` batches,
+including a partial final batch during replay.
 
 **[CFIStream](docs/frequentPattern/closed/CFIStream.md)** returns exact closed
 frequent itemsets over the last `windowSize` transactions. You can change
@@ -144,6 +149,8 @@ are not reproduced; every tracked itemset is counted exactly each batch.
 ***
 
 # Evaluation
+
+These historical measurements cover FP-Stream and DSTree only.
 
 The stream is queried after every batch of 10,000 transactions. FP-Stream queries
 the whole stream so far, with epsilon = 0.1 * minSup; DSTree queries its sliding
@@ -183,11 +190,11 @@ its query threshold also admits candidates below minSup. Runtimes were similar
 to PAMI's at all five settings because the observed ranges overlapped. Its
 peak-memory ranges were below PAMI's at every setting on this laptop.
 
-![FP-Stream and exact FP-growth: final pattern counts](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/fpstream_patterns.png)
+![FP-Stream and exact FP-growth: final pattern counts](images/fpstream_patterns.png)
 
-![FP-Stream and exact FP-growth: total runtime](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/fpstream_runtime.png)
+![FP-Stream and exact FP-growth: total runtime](images/fpstream_runtime.png)
 
-![FP-Stream and exact FP-growth: peak memory](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/fpstream_memory.png)
+![FP-Stream and exact FP-growth: peak memory](images/fpstream_memory.png)
 
 ### DSTree: last three batches
 
@@ -199,18 +206,18 @@ repetitions. Runtimes were similar at minSup 0.006. DSTree was slower at 0.007,
 peak-memory ranges were lower at 0.006–0.008, overlapped PAMI's at 0.009, and
 were higher at 0.010. The CSVs retain every repetition.
 
-![DSTree and exact FP-growth: final pattern counts](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/dstree_patterns.png)
+![DSTree and exact FP-growth: final pattern counts](images/dstree_patterns.png)
 
-![DSTree and exact FP-growth: total runtime](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/dstree_runtime.png)
+![DSTree and exact FP-growth: total runtime](images/dstree_runtime.png)
 
-![DSTree and exact FP-growth: peak memory](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/dstree_memory.png)
+![DSTree and exact FP-growth: peak memory](images/dstree_memory.png)
 
 ### FP-Stream precision and recall
 
 Final recall was 1.0 at every minSup in every repetition. Precision ranged from
 0.8257 to 0.9145; the additional patterns account for the difference from 1.0.
 
-![FP-Stream: final precision and recall against exact FP-growth](https://raw.githubusercontent.com/UdayLab/streamPAMI/main/images/fpstream_precision_recall.png)
+![FP-Stream: final precision and recall against exact FP-growth](images/fpstream_precision_recall.png)
 
 Reproduce from the repository root with the project's `.venv` activated and the
 `bench` extra installed:
@@ -219,7 +226,7 @@ Reproduce from the repository root with the project's `.venv` activated and the
 python benchmarks/run_benchmarks.py --data benchmarks/data/Transactional_T10I4D100K.csv && python benchmarks/plot_benchmarks.py
 ```
 
-See [benchmarks/README.md](https://github.com/UdayLab/streamPAMI/blob/main/benchmarks/README.md) for the pilot command, measurement
+See [benchmarks/README.md](benchmarks/README.md) for the pilot command, measurement
 boundaries, machine details, raw CSV results and real console output.
 
 ***
@@ -237,115 +244,92 @@ boundaries, machine details, raw CSV results and real console output.
 
 # Maintenance
 
-__Installation__
+Install the current version of this fork with Python 3.9 or newer.
 
-Install from PyPI once the first release is available.
+```shell
+python -m pip install git+https://github.com/Ojash-Shrestha/streamPAMI.git
+```
 
-    pip install streamPAMI
+For development, clone the repository and install the test dependencies.
 
-Until then, install from GitHub.
+```shell
+git clone https://github.com/Ojash-Shrestha/streamPAMI.git
+cd streamPAMI
+python -m pip install -e ".[dev]"
+```
 
-    pip install git+https://github.com/UdayLab/streamPAMI.git
-
-For development (includes pytest):
-
-    git clone https://github.com/UdayLab/streamPAMI.git
-    cd streamPAMI
-    pip install -e ".[dev]"
-
-__Upgradation__
-
-    pip install --upgrade git+https://github.com/UdayLab/streamPAMI.git
-
-__Uninstallation__
-
-    pip uninstall streamPAMI
-
-__Information__
-
-    pip show streamPAMI
+See [getting started](docs/gettingStarted.md) for input formats and
+[the changelog](CHANGELOG.md) for updates.
 
 ***
 
 # Try your first streamPAMI program
 
-```shell
-$ python
-```
+Run MineSW on two small batches without downloading a dataset. Each value
+is the retained count of the corresponding itemset.
+
 
 ```python
-# first import streamPAMI
-from streamPAMI.frequentPattern.basic import FPStream as alg
-fileURL = "https://u-aizu.ac.jp/~udayrage/datasets/transactionalDatabases/Transactional_T10I4D100K.csv"
-obj = alg.FPStream(iFile=fileURL, minSup=0.01, epsilon=0.002, batchSize=10000, sep='\t')
-obj.mine()
-obj.save('frequentPatternsAtMinSup0.01.txt')
-frequentPatternsDF = obj.getPatternsAsDataFrame()
-print('Total No of patterns: ' + str(len(frequentPatternsDF)))
-print('Runtime: ' + str(obj.getRuntime()))
-print('Memory (RSS): ' + str(obj.getMemoryRSS()))
-print('Memory (USS): ' + str(obj.getMemoryUSS()))
+import pandas as pd
+from streamPAMI.frequentPattern.basic.MineSW import MineSW
+
+data = pd.DataFrame({"Transactions": [["a", "b"], ["a"], ["b"], ["a", "b"]]})
+miner = MineSW(data, minSup=0.5, windowSize=2, batchSize=2).mine()
+print(sorted(miner.getPatterns().items()))
 ```
 
-```
-Output:
-<!-- TODO(Ojash): run the code above and paste the REAL output here. -->
+```text
+[(('a',), 3), (('a', 'b'), 2), (('b',), 3)]
 ```
 
 ***
 
 # Mining a live stream
 
-Feed batches as they arrive and ask for the current answer at any time:
 
 ```python
-from streamPAMI.frequentPattern.basic import FPStream as alg
+from streamPAMI.frequentPattern.basic.MineSW import MineSW
 
-obj = alg.FPStream(iFile=None, minSup=0.4, epsilon=0.1, batchSize=4)
-
-stream = [
-    [["bread", "milk"], ["bread", "butter"], ["milk"], ["bread", "milk", "butter"]],
-    [["bread", "milk"], ["milk"], ["milk", "eggs"], ["bread", "milk"]],
-    [["eggs"], ["milk", "eggs"], ["eggs", "butter"], ["milk", "eggs"]],
-]
-for batch in stream:
-    obj.processBatch(batch)                      # update the summary with one batch
-    print("Time frames (newest first):", obj.getTimeFrames())
-    print("Frequent now:", obj.queryPatterns())  # answer for the whole stream so far
-
-print("Most recent batch only:", obj.queryPatterns(startFrame=0, endFrame=1))
+miner = MineSW(None, minSup=0.5, windowSize=2, batchSize=10, r=0.5)
+for count in [2, 8, 10]:
+    miner.processBatch([["tea"]] * count + [[]] * (10 - count))
+    print(miner.queryPatterns())
 ```
 
-```
-Output:
-Time frames (newest first): [(0, 1)]
-Frequent now: {('bread',): 3, ('butter',): 2, ('milk',): 3, ('bread', 'butter'): 2, ('bread', 'milk'): 2}
-Time frames (newest first): [(1, 2), (0, 1)]
-Frequent now: {('bread',): 5, ('milk',): 7, ('bread', 'milk'): 4}
-Time frames (newest first): [(2, 3), (0, 2)]
-Frequent now: {('bread',): 5, ('milk',): 9, ('bread', 'milk'): 4, ('eggs',): 5}
-Most recent batch only: {('milk',): 2, ('eggs',): 4, ('eggs', 'milk'): 2}
+```text
+{}
+{}
+{('tea',): 18}
 ```
 
-Notice how `eggs` becomes frequent once it appears in the third batch, and how batches 0 and 1
-were merged into one time frame `(0, 2)`: older data is kept at coarser granularity.
+Each batch has ten rows. The relaxed cutoff is three, so the first two
+occurrences are discarded. After batch two, tea occurs in ten of twenty
+rows but only eight occurrences were retained. After batch three, batch one
+has expired and the two remaining batches contribute 8 + 10.
+
+
+For tilted-time history, see the [FPStream examples](docs/frequentPattern/basic/FPStream.md).
 
 ***
 
 # Testing
 
-    pytest -v
+```shell
+python -m pytest -q
+python -m pytest -q tests/test_MineSW.py
+```
 
-Each algorithm is compared after every batch against `tests/bruteForce.py`, which counts every
-itemset exactly. Exact algorithms must match it; approximate algorithms must satisfy their stated
-guarantee. Known limitations are recorded as strict expected failures (`xfail`), so they cannot be
-silently forgotten or silently "fixed".
+The [MineSW tests](tests/test_MineSW.py) reproduce the paper’s progressive
+thresholds, compare each slide with an independent reference implementation,
+and check every reported support against exact counting. The suite also
+covers expiration, re-entry, changing distributions and incomplete batches.
+Known FPStream limitations have strict expected-failure tests.
 
 ***
 
 # License
 
-[![GitHub license](https://img.shields.io/github/license/UdayLab/streamPAMI)](https://github.com/UdayLab/streamPAMI/blob/main/LICENSE)
+[![GitHub license](https://img.shields.io/github/license/Ojash-Shrestha/streamPAMI)](LICENSE)
 
 streamPAMI is released under the GNU General Public License v3.0.
 
@@ -355,13 +339,12 @@ streamPAMI is released under the GNU General Public License v3.0.
 
 streamPAMI is developed at [UdayLab](https://github.com/UdayLab), [University of Aizu](https://u-aizu.ac.jp/en/),
 as the stream mining companion to PAMI.
-<!-- TODO(Ojash / Professor Rage): confirm wording, start year and maintainers. -->
 
 ***
 
 # Getting Help
 
-Please open an issue at [GitHub Issues](https://github.com/UdayLab/streamPAMI/issues).
+Please open an issue at [GitHub Issues](https://github.com/Ojash-Shrestha/streamPAMI/issues).
 
 ***
 
@@ -377,35 +360,26 @@ Contributions are welcome: bug reports, fixes, documentation and new algorithms.
 
 # Algorithms
 
-### 1. Pattern mining in binary transactional streams
-
-#### 1.1. Frequent pattern mining
-
-| Basic | Closed | Maximal | Top-k |
+| Miner | Pattern type | Window | Result |
 |---|---|---|---|
-| FP-Stream, DSTree, Lossy Counting | [CFIStream](docs/frequentPattern/closed/CFIStream.md) | DSTreeMaximal (streamPAMI composition), INSTANT | |
+| [FPStream](docs/frequentPattern/basic/FPStream.md) | Frequent | Tilted-time frames | Approximate counts under the [stated conditions](#accuracy-guarantees) |
+| [DSTree](docs/frequentPattern/basic/DSTree.md) | Frequent | Sliding batches | Exact counts, including selected batch ranges |
+| [MineSW](docs/frequentPattern/basic/MineSW.md) | Frequent | Sliding batches | Lower-bound counts, possible omissions |
+| [LossyCounting](docs/frequentPattern/basic/LossyCounting.md) | Frequent | Processed landmark stream | Bounded undercounts, possible extra candidates |
+| [CFIStream](docs/frequentPattern/closed/CFIStream.md) | Closed | Sliding transactions | Exact counts |
+| [DSTreeMaximal](docs/frequentPattern/maximal/DSTreeMaximal.md) | Maximal | Sliding batches | Exact counts from DSTree and a maximality filter |
+| [INSTANT](docs/frequentPattern/maximal/INSTANT.md) | Maximal | Landmark stream | Fixed integer threshold, unknown supports stored as None |
+| [HUPMS](docs/highUtilityPattern/basic/HUPMS.md) | High utility | Sliding batches | Exact utility with positive item utilities |
 
-DSTreeMaximal is a **streamPAMI composition, not a published algorithm**: DSTree
-mining followed by streamPAMI's own maximality filter. The Leung and Khan
-reference describes the underlying DSTree.
-
-INSTANT (Mao et al., 2007) maintains maximal frequent itemsets over the whole
-landmark stream with a fixed integer support count. Exact supports are unknown,
-so its output values are `None`; see the [INSTANT documentation](https://github.com/UdayLab/streamPAMI/blob/main/docs/frequentPattern/maximal/INSTANT.md)
-for the figure typo fixes and notes on the paper's theory.
-
-### 2. Pattern mining in utility transaction streams
-
-#### 2.1. High-utility pattern mining
-
-| Basic | Closed | Maximal | Top-k |
-|---|---|---|---|
-| HUPMS | | | |
+DSTreeMaximal is a streamPAMI composition. The DSTree paper describes its
+underlying miner. See the [INSTANT notes](docs/frequentPattern/maximal/INSTANT.md)
+for the completeness caveat and corrections to the published figures.
 
 ***
 
 # References
 
+- J. Cheng, Y. Ke and W. Ng, [Maintaining Frequent Itemsets over High-Speed Data Streams](https://doi.org/10.1007/11731139_53), PAKDD 2006.
 - N. Jiang and L. Gruenwald, [CFI-Stream: Mining Closed Frequent Itemsets in Data Streams](https://doi.org/10.1145/1150402.1150473), KDD 2006.
 - C. Giannella, J. Han, J. Pei, X. Yan and P. S. Yu, "Mining Frequent Patterns in Data Streams at
   Multiple Time Granularities", *Next Generation Data Mining*, 2003.

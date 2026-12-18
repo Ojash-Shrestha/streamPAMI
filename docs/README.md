@@ -10,6 +10,7 @@ with the documented accuracy limits.
 - [Releasing streamPAMI](releasing.md) explains how maintainers publish to PyPI.
 - [FPStream](frequentPattern/basic/FPStream.md): approximate tilted-time history.
 - [DSTree](frequentPattern/basic/DSTree.md): exact sliding batch window.
+- [MineSW](frequentPattern/basic/MineSW.md) reports conservative counts in a sliding batch window.
 - [CFIStream](frequentPattern/closed/CFIStream.md) finds exact closed itemsets in a sliding transaction window.
 - [DSTreeMaximal](frequentPattern/maximal/DSTreeMaximal.md): streamPAMI composition, not a published algorithm; exact maximal itemsets over DSTree's sliding window.
 - [INSTANT](frequentPattern/maximal/INSTANT.md): maximal itemsets over a landmark stream with a fixed support count; exact supports are unknown.
@@ -17,7 +18,7 @@ with the documented accuracy limits.
 - [HUPMS](highUtilityPattern/basic/HUPMS.md): exact high-utility patterns in a sliding window, using positive per-item utilities.
 
 The basic frequent-pattern pages link to executed notebooks and Colab tutorials.
-HUPMS, INSTANT and the DSTreeMaximal composition have offline example tutorials
+CFIStream, HUPMS, INSTANT and the DSTreeMaximal composition have offline example tutorials
 on their pages. Start with the small offline examples, then use a frequency notebook to
 explore the dataset.
-See the [project README](https://github.com/UdayLab/streamPAMI/blob/main/README.md) for accuracy guarantees, evaluation and references.
+See the [project README](../README.md) for accuracy guarantees, evaluation and references.

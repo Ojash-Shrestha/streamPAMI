@@ -22,6 +22,12 @@ Frequent patterns
    :show-inheritance:
    :special-members: __init__
 
+.. autoclass:: streamPAMI.frequentPattern.basic.MineSW.MineSW
+   :members:
+   :inherited-members:
+   :show-inheritance:
+   :special-members: __init__
+
 Closed frequent patterns
 ------------------------
 

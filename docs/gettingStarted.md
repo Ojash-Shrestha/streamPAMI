@@ -5,13 +5,13 @@
 streamPAMI is not on PyPI. Install it from GitHub in your Python environment:
 
 ```shell
-pip install git+https://github.com/UdayLab/streamPAMI
+pip install git+https://github.com/Ojash-Shrestha/streamPAMI
 ```
 
 For development:
 
 ```shell
-git clone https://github.com/UdayLab/streamPAMI
+git clone https://github.com/Ojash-Shrestha/streamPAMI
 cd streamPAMI
 pip install -e ".[dev]"
 ```
@@ -52,25 +52,29 @@ For FPStream, DSTree, DSTreeMaximal and LossyCounting, `minSup` is a **fraction
 strictly between zero and one**, relative to the transactions in the queried
 horizon; these miners do not accept an absolute count. INSTANT instead requires
 a **fixed integer support count** over the whole history and rejects fractions.
-Pattern keys are sorted tuples of item strings. Supports are counts, not
-fractions: exact for DSTree and DSTreeMaximal, estimates for FPStream and
-LossyCounting. INSTANT does not know exact supports and returns `None` values.
+MineSW and CFIStream accept relative support in (0, 1]. MineSW counts
+batches in its window while CFIStream counts individual transactions.
+Pattern keys are sorted tuples of item strings. DSTree, DSTreeMaximal and
+CFIStream return exact counts. FPStream, MineSW and LossyCounting return
+estimates. INSTANT does not know exact supports and returns `None` values.
 
 ## Mine once
 
 `mine()` reads the input in batches and stores the final answer. It resets the
-miner's earlier stream state. This self-contained example runs the three basic miners:
+miner's earlier stream state. This self-contained example runs the four basic miners:
 
 ```python
 import pandas as pd
 from streamPAMI.frequentPattern.basic.FPStream import FPStream
 from streamPAMI.frequentPattern.basic.DSTree import DSTree
+from streamPAMI.frequentPattern.basic.MineSW import MineSW
 from streamPAMI.frequentPattern.basic.LossyCounting import LossyCounting
 
 df = pd.DataFrame({"Transactions": [["bread", "milk"], ["bread"], ["milk"],
                                   ["bread", "milk"], []] * 2})
 miners = [("FPStream", FPStream(df, 0.4, 0.1, 5)),
           ("DSTree", DSTree(df, 0.4, 2, 5)),
+          ("MineSW", MineSW(df, 0.4, 2, 5)),
           ("LossyCounting", LossyCounting(df, 0.4, 0.2, 5))]
 for name, miner in miners:
     miner.mine()
@@ -80,19 +84,20 @@ for name, miner in miners:
 ```text
 FPStream {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
 DSTree {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
+MineSW {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
 LossyCounting {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
 ```
 
 
-FPStream covers the whole stream by default, DSTree covers its current batch
-window, and LossyCounting covers only its processed landmark stream. LossyCounting
+FPStream covers the whole stream by default, DSTree and MineSW cover their current batch
+windows, and LossyCounting covers only its processed landmark stream. LossyCounting
 requires whole buckets: its batch lengths must be multiples of `ceil(1/epsilon)`.
 `mine()` holds an incomplete trailing bucket unprocessed and emits a warning.
 
 ## Feed a live stream
 
 Use `iFile=None`, add batches with `processBatch`, and call `queryPatterns()` for
-the current answer. For FPStream, DSTree, DSTreeMaximal and INSTANT, direct batches can have different
+the current answer. For MineSW, CFIStream, FPStream, DSTree, DSTreeMaximal and INSTANT, direct batches can have different
 positive lengths; for LossyCounting each length must be a positive multiple of
 its bucket width. Each call defines one batch, regardless of `batchSize`.
 
@@ -100,12 +105,14 @@ its bucket width. Each call defines one batch, regardless of `batchSize`.
 import pandas as pd
 from streamPAMI.frequentPattern.basic.FPStream import FPStream
 from streamPAMI.frequentPattern.basic.DSTree import DSTree
+from streamPAMI.frequentPattern.basic.MineSW import MineSW
 from streamPAMI.frequentPattern.basic.LossyCounting import LossyCounting
 
 df = pd.DataFrame({"Transactions": [["bread", "milk"], ["bread"], ["milk"],
                                   ["bread", "milk"], []] * 2})
 miners = [("FPStream", FPStream(None, 0.4, 0.1, 5)),
           ("DSTree", DSTree(None, 0.4, 2, 5)),
+          ("MineSW", MineSW(None, 0.4, 2, 5)),
           ("LossyCounting", LossyCounting(None, 0.4, 0.2, 5))]
 for offset in range(0, len(df), 5):
     batch = df["Transactions"].iloc[offset:offset + 5].tolist()
@@ -118,9 +125,11 @@ for offset in range(0, len(df), 5):
 ```text
 FPStream batch 1 {('bread',): 3, ('bread', 'milk'): 2, ('milk',): 3}
 DSTree batch 1 {('bread',): 3, ('bread', 'milk'): 2, ('milk',): 3}
+MineSW batch 1 {('bread',): 3, ('bread', 'milk'): 2, ('milk',): 3}
 LossyCounting batch 1 {('bread',): 3, ('bread', 'milk'): 2, ('milk',): 3}
 FPStream batch 2 {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
 DSTree batch 2 {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
+MineSW batch 2 {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
 LossyCounting batch 2 {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
 ```
 
@@ -135,7 +144,7 @@ LossyCounting batch 2 {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
 |---|---|
 | `mine()` | Replay the input in batches, store the final answer and return the miner. |
 | `processBatch(transactions)` | Add one non-empty list of transactions; empty transactions inside it count. |
-| `queryPatterns(...)` | Query current state; FPStream/DSTree/DSTreeMaximal accept a frame range, DSTree/DSTreeMaximal also accept a per-query `minSup` override, and LossyCounting/INSTANT accept no arguments. |
+| `queryPatterns(...)` | MineSW, LossyCounting and INSTANT use the current state. FPStream, DSTree, DSTreeMaximal and HUPMS accept frame ranges. DSTree, DSTreeMaximal and CFIStream allow a `minSup` override. HUPMS allows a `minUtil` override. |
 | `getPatterns()` | Dictionary stored by the last `mine()`. |
 | `getPatternsAsDataFrame()` | Stored result with columns `Patterns` and `Support`; INSTANT has only `Patterns`. Items are joined with `sep`. |
 | `save(oFile)` | Write the stored result as `item1<sep>item2:support` lines in UTF-8; INSTANT writes patterns only, without `:support`. |
@@ -151,7 +160,7 @@ matters especially for DSTree's query-time mining. These are captured process
 memory readings, not peak-memory measurements.
 
 Continue with [choosing an algorithm](choosingAnAlgorithm.md), or open the
-[FPStream](frequentPattern/basic/FPStream.md), [DSTree](frequentPattern/basic/DSTree.md)
-and [LossyCounting](frequentPattern/basic/LossyCounting.md) pages. For maximal
+[FPStream](frequentPattern/basic/FPStream.md), [DSTree](frequentPattern/basic/DSTree.md),
+[MineSW](frequentPattern/basic/MineSW.md) and [LossyCounting](frequentPattern/basic/LossyCounting.md) pages. For maximal
 itemsets, see [DSTreeMaximal](frequentPattern/maximal/DSTreeMaximal.md) or
 [INSTANT](frequentPattern/maximal/INSTANT.md).
