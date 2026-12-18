@@ -2,6 +2,8 @@
 
 ## 2026.11.11.1 (unreleased)
 
+- **Moment** maintains exact closed frequent itemsets in a sliding transaction
+  window with a fixed minimum count. [Chi et al., 2006](https://doi.org/10.1007/s10115-006-0003-0)
 - **MineSW** adds approximate frequent itemsets over a sliding batch window,
   using progressive support thresholds and conservative counts.
   [PAKDD 2006](https://doi.org/10.1007/11731139_53)

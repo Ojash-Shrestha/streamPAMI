@@ -23,6 +23,7 @@ need and how much of the stream you want to query.
    frequentPattern/basic/DSTree
    frequentPattern/basic/LossyCounting
    frequentPattern/basic/MineSW
+   frequentPattern/closed/Moment
    frequentPattern/closed/CFIStream
    frequentPattern/maximal/DSTreeMaximal
    frequentPattern/maximal/INSTANT

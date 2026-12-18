@@ -31,6 +31,12 @@ Frequent patterns
 Closed frequent patterns
 ------------------------
 
+.. autoclass:: streamPAMI.frequentPattern.closed.Moment.Moment
+   :members:
+   :inherited-members:
+   :show-inheritance:
+   :special-members: __init__
+
 .. autoclass:: streamPAMI.frequentPattern.closed.CFIStream.CFIStream
    :members:
    :inherited-members:

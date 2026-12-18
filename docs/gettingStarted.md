@@ -48,13 +48,15 @@ print(dict(sorted(miner.getPatterns().items())))
 ```
 
 
-For FPStream, DSTree, DSTreeMaximal and LossyCounting, `minSup` is a **fraction
+For Moment, FPStream, DSTree, DSTreeMaximal and LossyCounting, `minSup` is a **fraction
 strictly between zero and one**, relative to the transactions in the queried
 horizon; these miners do not accept an absolute count. INSTANT instead requires
 a **fixed integer support count** over the whole history and rejects fractions.
 MineSW and CFIStream accept relative support in (0, 1]. MineSW counts
-batches in its window while CFIStream counts individual transactions.
-Pattern keys are sorted tuples of item strings. DSTree, DSTreeMaximal and
+batches in its window. CFIStream and Moment count individual transactions.
+[Moment](frequentPattern/closed/Moment.md) uses the full window size to
+compute a fixed support cutoff. CFIStream uses the current window length.
+Pattern keys are sorted tuples of item strings. DSTree, DSTreeMaximal, Moment and
 CFIStream return exact counts. FPStream, MineSW and LossyCounting return
 estimates. INSTANT does not know exact supports and returns `None` values.
 
@@ -97,7 +99,7 @@ requires whole buckets: its batch lengths must be multiples of `ceil(1/epsilon)`
 ## Feed a live stream
 
 Use `iFile=None`, add batches with `processBatch`, and call `queryPatterns()` for
-the current answer. For MineSW, CFIStream, FPStream, DSTree, DSTreeMaximal and INSTANT, direct batches can have different
+the current answer. For Moment, MineSW, CFIStream, FPStream, DSTree, DSTreeMaximal and INSTANT, direct batches can have different
 positive lengths; for LossyCounting each length must be a positive multiple of
 its bucket width. Each call defines one batch, regardless of `batchSize`.
 
@@ -144,7 +146,7 @@ LossyCounting batch 2 {('bread',): 6, ('bread', 'milk'): 4, ('milk',): 6}
 |---|---|
 | `mine()` | Replay the input in batches, store the final answer and return the miner. |
 | `processBatch(transactions)` | Add one non-empty list of transactions; empty transactions inside it count. |
-| `queryPatterns(...)` | MineSW, LossyCounting and INSTANT use the current state. FPStream, DSTree, DSTreeMaximal and HUPMS accept frame ranges. DSTree, DSTreeMaximal and CFIStream allow a `minSup` override. HUPMS allows a `minUtil` override. |
+| `queryPatterns(...)` | Moment, MineSW, LossyCounting and INSTANT use the current state. FPStream, DSTree, DSTreeMaximal and HUPMS accept frame ranges. DSTree, DSTreeMaximal and CFIStream allow a `minSup` override. HUPMS allows a `minUtil` override. |
 | `getPatterns()` | Dictionary stored by the last `mine()`. |
 | `getPatternsAsDataFrame()` | Stored result with columns `Patterns` and `Support`; INSTANT has only `Patterns`. Items are joined with `sep`. |
 | `save(oFile)` | Write the stored result as `item1<sep>item2:support` lines in UTF-8; INSTANT writes patterns only, without `:support`. |

@@ -22,7 +22,15 @@ must be frequent and some omissions are acceptable. Choose the batch length
 carefully because changing batch boundaries changes local pruning. Use DSTree
 when you also need complete recall.
 
-## Use CFIStream for closed patterns
+## Closed frequent itemsets
+
+[Moment](frequentPattern/closed/Moment.md) and [CFIStream](frequentPattern/closed/CFIStream.md)
+both slide by individual transactions. They omit a frequent itemset if a
+strict superset occurs equally often. For the same support fraction and
+a full window, the two miners should return the same counts.
+
+Choose Moment when the minimum count should stay fixed during startup.
+It maintains a closed enumeration tree using the configured threshold.
 
 Choose [CFIStream](frequentPattern/closed/CFIStream.md) for exact counts of
 closed sets in the latest window of transactions. It maintains even infrequent

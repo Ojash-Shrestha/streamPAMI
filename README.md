@@ -38,9 +38,10 @@ You can replay a file or DataFrame with `mine()`, or feed a live stream with
 
 For exact frequent itemsets in recent batches, start with **DSTree**.
 For conservative counts over the same kind of window, try **MineSW**.
-For exact closed sets over the latest individual transactions, use **CFIStream**.
+For exact closed sets over recent transactions, choose **Moment** for a
+fixed support count or **CFIStream** for a threshold you can change at query time.
 
-[Install](#maintenance) · [Run a local example](#try-your-first-streampami-program) · [Compare all eight miners](#algorithms)
+[Install](#maintenance) · [Run a local example](#try-your-first-streampami-program) · [Compare all nine miners](#algorithms)
 
 ***
 
@@ -132,8 +133,15 @@ is at least `ceil(minSup × window_rows)` and at most the true count. A frequent
 itemset can be missed. The window contains the most recent `windowSize` batches,
 including a partial final batch during replay.
 
+**[Moment](docs/frequentPattern/closed/Moment.md)** returns exact counts for
+closed frequent itemsets. The minimum count is fixed at
+`ceil(minSup × windowSize)` from the first transaction. For example, at
+`minSup=0.5` and `windowSize=4`, a pattern needs two occurrences even
+when only one transaction has arrived.
+
 **[CFIStream](docs/frequentPattern/closed/CFIStream.md)** returns exact closed
-frequent itemsets over the last `windowSize` transactions. You can change
+frequent itemsets over the last `windowSize` transactions. During startup it computes
+the threshold from the number of transactions seen so far. You can change
 `minSup` at query time without replaying the stream.
 
 **Lossy Counting** (Manku and Motwani, 2002) uses a landmark window: queries cover
@@ -366,6 +374,7 @@ Contributions are welcome: bug reports, fixes, documentation and new algorithms.
 | [DSTree](docs/frequentPattern/basic/DSTree.md) | Frequent | Sliding batches | Exact counts, including selected batch ranges |
 | [MineSW](docs/frequentPattern/basic/MineSW.md) | Frequent | Sliding batches | Lower-bound counts, possible omissions |
 | [LossyCounting](docs/frequentPattern/basic/LossyCounting.md) | Frequent | Processed landmark stream | Bounded undercounts, possible extra candidates |
+| [Moment](docs/frequentPattern/closed/Moment.md) | Closed | Sliding transactions | Exact counts with a fixed support cutoff |
 | [CFIStream](docs/frequentPattern/closed/CFIStream.md) | Closed | Sliding transactions | Exact counts |
 | [DSTreeMaximal](docs/frequentPattern/maximal/DSTreeMaximal.md) | Maximal | Sliding batches | Exact counts from DSTree and a maximality filter |
 | [INSTANT](docs/frequentPattern/maximal/INSTANT.md) | Maximal | Landmark stream | Fixed integer threshold, unknown supports stored as None |
@@ -380,6 +389,7 @@ for the completeness caveat and corrections to the published figures.
 # References
 
 - J. Cheng, Y. Ke and W. Ng, [Maintaining Frequent Itemsets over High-Speed Data Streams](https://doi.org/10.1007/11731139_53), PAKDD 2006.
+- Y. Chi, H. Wang, P. S. Yu and R. R. Muntz, [Catch the moment: maintaining closed frequent itemsets over a data stream sliding window](https://doi.org/10.1007/s10115-006-0003-0), Knowledge and Information Systems 10(3), 265–294, 2006.
 - N. Jiang and L. Gruenwald, [CFI-Stream: Mining Closed Frequent Itemsets in Data Streams](https://doi.org/10.1145/1150402.1150473), KDD 2006.
 - C. Giannella, J. Han, J. Pei, X. Yan and P. S. Yu, "Mining Frequent Patterns in Data Streams at
   Multiple Time Granularities", *Next Generation Data Mining*, 2003.
