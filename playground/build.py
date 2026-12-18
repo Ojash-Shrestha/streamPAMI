@@ -55,14 +55,18 @@ def baskets(profile):
         yield rows
 
 
-def replay(batches, percent, width):
+def factories(percent, width):
     s = percent / 100
-    miners = [
-        DSTree(None, s, width, 10), MineSW(None, s, width, 10, r=0.75),
-        FPStream(None, s, 0.1, 10), LossyCounting(None, s, 0.1, 10),
-        Moment(None, s, width * 10, 10), CFIStream(None, s, width * 10, 10),
-        DSTreeMaximal(None, s, width, 10),
+    return [
+        lambda: DSTree(None, s, width, 10), lambda: MineSW(None, s, width, 10, r=0.75),
+        lambda: FPStream(None, s, 0.1, 10), lambda: LossyCounting(None, s, 0.1, 10),
+        lambda: Moment(None, s, width * 10, 10), lambda: CFIStream(None, s, width * 10, 10),
+        lambda: DSTreeMaximal(None, s, width, 10),
     ]
+
+
+def replay(batches, percent, width):
+    miners = [create() for create in factories(percent, width)]
     result = []
     for batch in batches:
         frame = {}

@@ -23,7 +23,7 @@ Replay a dataset or feed live batches through the same Python interface.
 The library follows the conventions of [PAMI](https://github.com/UdayLab/PAMI)
 and is developed at [UdayLab](https://github.com/UdayLab), University of Aizu.
 
-[Try the playground](https://ojash-shrestha.github.io/streamPAMI/) to compare three to six miners on the same stream, step through individual batches, and inspect support counts without installing Python. [Reproduce the results](playground/README.md).
+[Try the playground](https://ojash-shrestha.github.io/streamPAMI/) to step through batches and compare runtime, peak Python memory and pattern support across three to six miners without installing Python. [Reproduce the results](playground/README.md).
 
 ## Quick start
 

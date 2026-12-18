@@ -28,10 +28,18 @@ def check():
     data = generate()
     path = Path(__file__).parent / "site" / "replays.js"
     assert data == json.loads(path.read_text().split(" = ", 1)[1].rstrip(";\n"))
+    metrics = json.loads(path.with_name("metrics.js").read_text().split(" = ", 1)[1].rstrip(";\n"))
     frames = 0
-    for stream in data["streams"].values():
+    for title, stream in data["streams"].items():
         for key, replay in stream["runs"].items():
             pct, width = map(int, key.split("-"))
+            measured = metrics["streams"][title][key]
+            assert measured.keys() == replay[0].keys()
+            for elapsed, peak in measured.values():
+                assert len(elapsed) == len(peak) == len(replay)
+                assert elapsed[0] > 0 and peak[0] > 0
+                assert all(a < b for a, b in zip(elapsed, elapsed[1:]))
+                assert peak == sorted(peak)
             for i, frame in enumerate(replay, 1):
                 history = sum(stream["batches"][:i], [])
                 recent = history[-10 * width:]
